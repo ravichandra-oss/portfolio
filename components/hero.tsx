@@ -37,7 +37,7 @@ export function Hero() {
               transition={{ delay: 0.3 }}
               className="text-4xl md:text-6xl lg:text-7xl font-bold text-foreground leading-tight"
             >
-              Alex Rivera
+Ravi Chandra
               <span className="block text-muted-foreground text-3xl md:text-5xl lg:text-6xl mt-2">
                 I build things for the web.
               </span>
@@ -126,7 +126,7 @@ export function Hero() {
                   {"\n"}
                   {"  "}
                   <span className="text-muted-foreground">name:</span>{" "}
-                  <span className="text-green-400">{'"Alex Rivera"'}</span>,{"\n"}
+                  <span className="text-green-400">{'"Ravi Chandra"'}</span>,{"\n"}
                   {"  "}
                   <span className="text-muted-foreground">title:</span>{" "}
                   <span className="text-green-400">{'"Full-Stack Developer"'}</span>,

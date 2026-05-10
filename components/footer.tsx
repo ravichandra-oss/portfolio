@@ -42,8 +42,8 @@ export function Footer() {
             className="text-center"
           >
             <p className="text-muted-foreground text-sm flex items-center gap-1">
-              Built with <Heart size={14} className="text-primary" /> by Alex
-              Rivera
+              Built with <Heart size={14} className="text-primary" /> by Ravi
+              Chandra
             </p>
             <p className="text-muted-foreground text-xs mt-1">
               &copy; {currentYear} All rights reserved.
