@@ -1,6 +1,12 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
+
+const Skills3DScene = dynamic(
+  () => import("./skills-3d-scene").then((mod) => mod.Skills3DScene),
+  { ssr: false }
+);
 
 const skillCategories = [
   {
@@ -95,6 +101,17 @@ export function Skills() {
             Technologies
           </h2>
           <div className="w-24 h-1 bg-primary rounded-full" />
+        </motion.div>
+
+        {/* 3D Tech Visualization */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+          className="mb-16"
+        >
+          <Skills3DScene />
         </motion.div>
 
         {/* Skill Bars */}

@@ -1,8 +1,14 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Send, Mail, MapPin, Loader2 } from "lucide-react";
+
+const FloatingShapes = dynamic(
+  () => import("./floating-shapes").then((mod) => mod.FloatingShapes),
+  { ssr: false }
+);
 
 export function Contact() {
   const [formData, setFormData] = useState({
@@ -39,7 +45,10 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 relative">
+    <section id="contact" className="py-24 relative overflow-hidden">
+      {/* 3D Floating Shapes Background */}
+      <FloatingShapes />
+      
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
 
       <div className="container mx-auto px-6">

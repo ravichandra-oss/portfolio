@@ -1,7 +1,13 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { ArrowDown, Github, Linkedin, Twitter } from "lucide-react";
+
+const Hero3DScene = dynamic(
+  () => import("./hero-3d-scene").then((mod) => mod.Hero3DScene),
+  { ssr: false }
+);
 
 export function Hero() {
   return (
@@ -9,6 +15,9 @@ export function Hero() {
       id="about"
       className="min-h-screen flex items-center justify-center relative overflow-hidden pt-20"
     >
+      {/* 3D Background Scene */}
+      <Hero3DScene />
+      
       {/* Background gradient orbs */}
       <div className="absolute top-1/4 -left-32 w-96 h-96 bg-primary/20 rounded-full blur-3xl" />
       <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-accent/10 rounded-full blur-3xl" />
