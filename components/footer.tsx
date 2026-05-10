@@ -17,9 +17,8 @@ export function Footer() {
             className="flex items-center gap-6"
           >
             {[
-              { icon: Github, href: "https://github.com", label: "GitHub" },
-              { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
-              { icon: Twitter, href: "https://twitter.com", label: "Twitter" },
+              { icon: Github, href: "https://github.com/KADIMRAVICHANDRA", label: "GitHub" },
+              { icon: Linkedin, href: "https://linkedin.com/in/Ravichandra", label: "LinkedIn" },
             ].map(({ icon: Icon, href, label }) => (
               <motion.a
                 key={label}
@@ -42,8 +41,8 @@ export function Footer() {
             className="text-center"
           >
             <p className="text-muted-foreground text-sm flex items-center gap-1">
-              Built with <Heart size={14} className="text-primary" /> by Ravi
-              Chandra
+              Built with <Heart size={14} className="text-primary" /> by Kadim
+              Ravi Chandra
             </p>
             <p className="text-muted-foreground text-xs mt-1">
               &copy; {currentYear} All rights reserved.

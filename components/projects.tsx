@@ -5,54 +5,36 @@ import { ExternalLink, Github, Folder } from "lucide-react";
 
 const projects = [
   {
-    title: "Cloud Dashboard",
+    title: "MIDI Controller",
     description:
-      "A comprehensive cloud infrastructure management dashboard with real-time monitoring, cost analytics, and automated scaling features.",
-    technologies: ["React", "TypeScript", "GraphQL", "AWS"],
-    github: "https://github.com",
+      "Developed a hardware-based MIDI controller to interface musical instruments with digital systems. Generated accurate MIDI signals ensuring real-time communication between hardware and software using embedded system concepts.",
+    technologies: ["Arduino", "C", "MIDI Protocol", "Serial Communication"],
+    github: "https://github.com/KADIMRAVICHANDRA",
+    featured: true,
+  },
+  {
+    title: "Edu-Tutor AI",
+    description:
+      "Designed an AI-powered tutoring application using Generative AI on IBM Cloud. Implemented automated question answering, topic explanations, and learning assistance features with scalable API integration.",
+    technologies: ["Flask", "IBM Cloud", "IBM Granite", "REST APIs", "Gradio"],
+    github: "https://github.com/KADIMRAVICHANDRA",
     live: "https://example.com",
     featured: true,
   },
   {
-    title: "AI Code Assistant",
+    title: "Embedded Systems Projects",
     description:
-      "An intelligent code completion tool powered by machine learning that helps developers write better code faster.",
-    technologies: ["Python", "TensorFlow", "FastAPI", "React"],
-    github: "https://github.com",
-    live: "https://example.com",
-    featured: true,
-  },
-  {
-    title: "E-Commerce Platform",
-    description:
-      "A full-featured e-commerce solution with payment processing, inventory management, and analytics dashboard.",
-    technologies: ["Next.js", "Stripe", "PostgreSQL", "Prisma"],
-    github: "https://github.com",
-    live: "https://example.com",
-    featured: true,
-  },
-  {
-    title: "Task Management App",
-    description:
-      "A collaborative task management application with real-time updates and team workspaces.",
-    technologies: ["Vue.js", "Node.js", "Socket.io"],
-    github: "https://github.com",
+      "Collection of microcontroller programming projects including sensor interfacing, circuit design, and real-time signal processing applications developed during APSSDC internship.",
+    technologies: ["Arduino", "Sensors", "Keil uVision", "Proteus"],
+    github: "https://github.com/KADIMRAVICHANDRA",
     featured: false,
   },
   {
-    title: "Weather Forecast CLI",
+    title: "Circuit Design Portfolio",
     description:
-      "A command-line weather application with beautiful ASCII art visualizations.",
-    technologies: ["Go", "OpenWeather API"],
-    github: "https://github.com",
-    featured: false,
-  },
-  {
-    title: "Portfolio Generator",
-    description:
-      "A tool that generates beautiful portfolio websites from a simple JSON configuration.",
-    technologies: ["Rust", "WebAssembly"],
-    github: "https://github.com",
+      "Various circuit designs and simulations created using AutoCAD and Tinkercad for academic and personal projects.",
+    technologies: ["AutoCAD", "Tinkercad", "Proteus"],
+    github: "https://github.com/KADIMRAVICHANDRA",
     featured: false,
   },
 ];

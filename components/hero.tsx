@@ -46,9 +46,9 @@ export function Hero() {
               transition={{ delay: 0.3 }}
               className="text-4xl md:text-6xl lg:text-7xl font-bold text-foreground leading-tight"
             >
-Ravi Chandra
+Kadim Ravi Chandra
               <span className="block text-muted-foreground text-3xl md:text-5xl lg:text-6xl mt-2">
-                I build things for the web.
+                I build embedded systems & AI solutions.
               </span>
             </motion.h1>
 
@@ -58,10 +58,10 @@ Ravi Chandra
               transition={{ delay: 0.4 }}
               className="text-muted-foreground text-lg max-w-lg leading-relaxed"
             >
-              I&apos;m a full-stack developer specializing in building exceptional
-              digital experiences. Currently focused on creating accessible,
-              human-centered products at the intersection of design and
-              engineering.
+              Electronics and Communication Engineering student with hands-on experience 
+              in embedded systems, microcontroller programming, and cloud-based AI applications. 
+              Passionate about building scalable, high-quality solutions at the intersection 
+              of hardware and software.
             </motion.p>
 
             <motion.div
@@ -91,9 +91,8 @@ Ravi Chandra
               className="flex items-center gap-6 pt-4"
             >
               {[
-                { icon: Github, href: "https://github.com", label: "GitHub" },
-                { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
-                { icon: Twitter, href: "https://twitter.com", label: "Twitter" },
+                { icon: Github, href: "https://github.com/KADIMRAVICHANDRA", label: "GitHub" },
+                { icon: Linkedin, href: "https://linkedin.com/in/Ravichandra", label: "LinkedIn" },
               ].map(({ icon: Icon, href, label }) => (
                 <motion.a
                   key={label}
@@ -135,24 +134,24 @@ Ravi Chandra
                   {"\n"}
                   {"  "}
                   <span className="text-muted-foreground">name:</span>{" "}
-                  <span className="text-green-400">{'"Ravi Chandra"'}</span>,{"\n"}
+                  <span className="text-green-400">{'"Kadim Ravi Chandra"'}</span>,{"\n"}
                   {"  "}
                   <span className="text-muted-foreground">title:</span>{" "}
-                  <span className="text-green-400">{'"Full-Stack Developer"'}</span>,
+                  <span className="text-green-400">{'"ECE Student & Developer"'}</span>,
                   {"\n"}
                   {"  "}
                   <span className="text-muted-foreground">skills:</span> [
                   {"\n"}
                   {"    "}
-                  <span className="text-green-400">{'"React"'}</span>,{" "}
-                  <span className="text-green-400">{'"Next.js"'}</span>,{"\n"}
+                  <span className="text-green-400">{'"C"'}</span>,{" "}
+                  <span className="text-green-400">{'"Arduino"'}</span>,{"\n"}
                   {"    "}
-                  <span className="text-green-400">{'"TypeScript"'}</span>,{" "}
-                  <span className="text-green-400">{'"Node.js"'}</span>,{"\n"}
+                  <span className="text-green-400">{'"IBM Cloud"'}</span>,{" "}
+                  <span className="text-green-400">{'"Flask"'}</span>,{"\n"}
                   {"  "}],{"\n"}
                   {"  "}
                   <span className="text-muted-foreground">passion:</span>{" "}
-                  <span className="text-green-400">{'"Building cool stuff"'}</span>,
+                  <span className="text-green-400">{'"Embedded Systems & AI"'}</span>,
                   {"\n"}
                   {"}"};
                 </code>

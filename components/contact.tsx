@@ -65,9 +65,9 @@ export function Contact() {
           </h2>
           <div className="w-24 h-1 bg-primary rounded-full mx-auto mb-6" />
           <p className="text-muted-foreground max-w-2xl mx-auto text-lg">
-            I&apos;m currently open to new opportunities and would love to hear from
-            you. Whether you have a question, a project idea, or just want to
-            say hi, feel free to reach out!
+            I&apos;m an ECE undergraduate open to internships and opportunities in 
+            embedded systems, AI, and cloud development. Whether you have a project idea, 
+            collaboration opportunity, or just want to connect, feel free to reach out!
           </p>
         </motion.div>
 
@@ -92,10 +92,10 @@ export function Contact() {
                   <div>
                     <p className="text-muted-foreground text-sm">Email</p>
                     <a
-                      href="mailto:hello@alexrivera.dev"
+                      href="mailto:ravichandrakadim@gmail.com"
                       className="text-foreground hover:text-primary transition-colors"
                     >
-                      hello@alexrivera.dev
+                      ravichandrakadim@gmail.com
                     </a>
                   </div>
                 </div>
@@ -105,7 +105,7 @@ export function Contact() {
                   </div>
                   <div>
                     <p className="text-muted-foreground text-sm">Location</p>
-                    <p className="text-foreground">San Francisco, CA</p>
+                    <p className="text-foreground">India</p>
                   </div>
                 </div>
               </div>
@@ -116,10 +116,10 @@ export function Contact() {
                 Let&apos;s work together
               </h3>
               <p className="text-muted-foreground leading-relaxed">
-                I&apos;m always interested in hearing about new projects and
-                opportunities. If you have a project that needs a dedicated
-                developer, I&apos;d love to discuss how I can help bring your
-                ideas to life.
+                I&apos;m always eager to learn and contribute to exciting projects 
+                in embedded systems, AI applications, and cloud development. 
+                If you have an opportunity or project that aligns with my skills, 
+                I&apos;d love to connect and explore how I can contribute.
               </p>
             </div>
           </motion.div>

@@ -7,8 +7,8 @@ const _geist = Geist({ subsets: ["latin"] });
 const _geistMono = Geist_Mono({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: 'Ravi Chandra | Full-Stack Developer',
-  description: 'Full-stack developer specializing in building exceptional digital experiences. Creating accessible, human-centered products at the intersection of design and engineering.',
+  title: 'Kadim Ravi Chandra | ECE Student & Developer',
+  description: 'Electronics and Communication Engineering student with expertise in embedded systems, microcontroller programming, and cloud-based AI applications. Building scalable solutions at the intersection of hardware and software.',
   generator: 'v0.app',
   icons: {
     icon: [

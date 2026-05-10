@@ -12,12 +12,12 @@ import {
 import * as THREE from "three";
 
 const techStack = [
-  { name: "React", position: [0, 0, 0] as [number, number, number] },
-  { name: "TypeScript", position: [2, 1, -1] as [number, number, number] },
-  { name: "Next.js", position: [-2, 1, -1] as [number, number, number] },
-  { name: "Node.js", position: [1.5, -1, 0.5] as [number, number, number] },
-  { name: "Python", position: [-1.5, -1, 0.5] as [number, number, number] },
-  { name: "PostgreSQL", position: [0, 2, -0.5] as [number, number, number] },
+  { name: "Arduino", position: [0, 0, 0] as [number, number, number] },
+  { name: "C", position: [2, 1, -1] as [number, number, number] },
+  { name: "IBM Cloud", position: [-2, 1, -1] as [number, number, number] },
+  { name: "Flask", position: [1.5, -1, 0.5] as [number, number, number] },
+  { name: "Embedded", position: [-1.5, -1, 0.5] as [number, number, number] },
+  { name: "AI/ML", position: [0, 2, -0.5] as [number, number, number] },
 ];
 
 function TechOrb({
