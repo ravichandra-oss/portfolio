@@ -1,7 +1,8 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
 
 const Skills3DScene = dynamic(
   () => import("./skills-3d-scene").then((mod) => mod.Skills3DScene),
@@ -65,48 +66,151 @@ const containerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.1,
+      staggerChildren: 0.15,
+      delayChildren: 0.2,
     },
   },
 };
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
+const cardVariants = {
+  hidden: { opacity: 0, y: 80, rotateX: -15 },
   visible: {
     opacity: 1,
     y: 0,
+    rotateX: 0,
     transition: {
-      duration: 0.5,
+      duration: 0.8,
+      ease: [0.6, -0.05, 0.01, 0.99],
     },
   },
 };
 
-export function Skills() {
+const tagVariants = {
+  hidden: { opacity: 0, scale: 0, rotate: -180 },
+  visible: {
+    opacity: 1,
+    scale: 1,
+    rotate: 0,
+    transition: {
+      type: "spring",
+      stiffness: 200,
+      damping: 15,
+    },
+  },
+};
+
+function SkillBar({ name, level, delay }: { name: string; level: number; delay: number }) {
   return (
-    <section id="skills" className="py-24 relative">
-      <div className="absolute bottom-0 -right-48 w-96 h-96 bg-accent/10 rounded-full blur-3xl" />
+    <motion.div
+      initial={{ opacity: 0, x: -50 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay, duration: 0.5 }}
+    >
+      <div className="flex justify-between mb-2">
+        <motion.span 
+          className="text-muted-foreground text-sm"
+          whileHover={{ color: "var(--primary)", x: 5 }}
+        >
+          {name}
+        </motion.span>
+        <motion.span 
+          className="text-primary font-mono text-sm"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: delay + 0.5 }}
+        >
+          {level}%
+        </motion.span>
+      </div>
+      <div className="h-2 bg-secondary rounded-full overflow-hidden relative">
+        <motion.div
+          initial={{ width: 0, opacity: 0 }}
+          whileInView={{ width: `${level}%`, opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ 
+            duration: 1.2, 
+            ease: [0.6, -0.05, 0.01, 0.99], 
+            delay: delay + 0.2 
+          }}
+          className="h-full bg-primary rounded-full relative"
+        >
+          {/* Shimmer effect */}
+          <motion.div
+            className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent"
+            animate={{ x: ["-100%", "200%"] }}
+            transition={{ 
+              duration: 2, 
+              repeat: Infinity, 
+              repeatDelay: 3,
+              delay: delay + 1.5 
+            }}
+          />
+        </motion.div>
+      </div>
+    </motion.div>
+  );
+}
+
+export function Skills() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+  
+  const backgroundY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
+  const backgroundOpacity = useTransform(scrollYProgress, [0, 0.5, 1], [0, 1, 0]);
+
+  return (
+    <section id="skills" className="py-24 relative overflow-hidden" ref={sectionRef}>
+      <motion.div 
+        style={{ y: backgroundY, opacity: backgroundOpacity }}
+        className="absolute bottom-0 -right-48 w-96 h-96 bg-accent/10 rounded-full blur-3xl" 
+      />
 
       <div className="container mx-auto px-6">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.8 }}
           className="mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-            <span className="text-primary font-mono text-xl">03.</span> Skills &
-            Technologies
-          </h2>
-          <div className="w-24 h-1 bg-primary rounded-full" />
+          <motion.h2 
+            className="text-3xl md:text-4xl font-bold text-foreground mb-4"
+            initial={{ opacity: 0, x: -100 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, ease: [0.6, -0.05, 0.01, 0.99] }}
+          >
+            <motion.span 
+              className="text-primary font-mono text-xl"
+              animate={{ 
+                textShadow: ["0 0 0px var(--primary)", "0 0 20px var(--primary)", "0 0 0px var(--primary)"]
+              }}
+              transition={{ duration: 2, repeat: Infinity }}
+            >
+              03.
+            </motion.span>{" "}
+            Skills & Technologies
+          </motion.h2>
+          <motion.div 
+            className="w-24 h-1 bg-primary rounded-full"
+            initial={{ width: 0, opacity: 0 }}
+            whileInView={{ width: 96, opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+          />
         </motion.div>
 
         {/* 3D Tech Visualization */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0, scale: 0.8, rotateY: -30 }}
+          whileInView={{ opacity: 1, scale: 1, rotateY: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 1, ease: [0.6, -0.05, 0.01, 0.99] }}
           className="mb-16"
         >
           <Skills3DScene />
@@ -117,39 +221,39 @@ export function Skills() {
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: "-50px" }}
           className="grid md:grid-cols-3 gap-8 mb-20"
         >
-          {skillCategories.map((category) => (
+          {skillCategories.map((category, categoryIndex) => (
             <motion.div
               key={category.title}
-              variants={itemVariants}
-              className="glass-card rounded-xl p-6"
+              variants={cardVariants}
+              whileHover={{ 
+                scale: 1.03, 
+                rotateY: categoryIndex === 0 ? 5 : categoryIndex === 2 ? -5 : 0,
+                boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.4)"
+              }}
+              transition={{ duration: 0.3 }}
+              className="glass-card rounded-xl p-6 perspective-1000"
             >
-              <h3 className="text-xl font-bold text-foreground mb-6">
+              <motion.h3 
+                className="text-xl font-bold text-foreground mb-6"
+                initial={{ opacity: 0, y: -20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: categoryIndex * 0.2 }}
+                whileHover={{ x: 10, color: "var(--primary)" }}
+              >
                 {category.title}
-              </h3>
+              </motion.h3>
               <div className="space-y-5">
-                {category.skills.map((skill) => (
-                  <div key={skill.name}>
-                    <div className="flex justify-between mb-2">
-                      <span className="text-muted-foreground text-sm">
-                        {skill.name}
-                      </span>
-                      <span className="text-primary font-mono text-sm">
-                        {skill.level}%
-                      </span>
-                    </div>
-                    <div className="h-2 bg-secondary rounded-full overflow-hidden">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        whileInView={{ width: `${skill.level}%` }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 1, ease: "easeOut", delay: 0.2 }}
-                        className="h-full bg-primary rounded-full"
-                      />
-                    </div>
-                  </div>
+                {category.skills.map((skill, skillIndex) => (
+                  <SkillBar 
+                    key={skill.name} 
+                    name={skill.name} 
+                    level={skill.level} 
+                    delay={categoryIndex * 0.2 + skillIndex * 0.1}
+                  />
                 ))}
               </div>
             </motion.div>
@@ -158,28 +262,38 @@ export function Skills() {
 
         {/* Technology Tags */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="text-center mb-8"
         >
-          <h3 className="text-2xl font-bold text-foreground">
+          <motion.h3 
+            className="text-2xl font-bold text-foreground"
+            whileHover={{ scale: 1.05 }}
+          >
             Technologies I Work With
-          </h3>
+          </motion.h3>
         </motion.div>
 
         <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: "-30px" }}
           className="flex flex-wrap justify-center gap-3"
         >
-          {technologies.map((tech) => (
+          {technologies.map((tech, index) => (
             <motion.span
               key={tech}
-              variants={itemVariants}
-              whileHover={{ scale: 1.05, y: -2 }}
+              variants={tagVariants}
+              custom={index}
+              whileHover={{ 
+                scale: 1.15, 
+                y: -8,
+                rotate: Math.random() > 0.5 ? 5 : -5,
+                boxShadow: "0 10px 30px rgba(0, 0, 0, 0.3)"
+              }}
+              whileTap={{ scale: 0.9 }}
               className="px-4 py-2 glass-card rounded-lg text-sm font-medium text-muted-foreground hover:text-primary hover:border-primary/30 transition-colors cursor-default"
             >
               {tech}

@@ -1,7 +1,8 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { ExternalLink, Github, Folder } from "lucide-react";
+import { useRef } from "react";
 
 const projects = [
   {
@@ -44,177 +45,337 @@ const containerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.15,
+      staggerChildren: 0.2,
     },
   },
 };
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 30 },
+const slideInFromLeft = {
+  hidden: { opacity: 0, x: -100, rotate: -5 },
   visible: {
     opacity: 1,
-    y: 0,
+    x: 0,
+    rotate: 0,
     transition: {
-      duration: 0.5,
-      ease: "easeOut",
+      duration: 0.8,
+      ease: [0.6, -0.05, 0.01, 0.99],
     },
   },
 };
+
+const slideInFromRight = {
+  hidden: { opacity: 0, x: 100, rotate: 5 },
+  visible: {
+    opacity: 1,
+    x: 0,
+    rotate: 0,
+    transition: {
+      duration: 0.8,
+      ease: [0.6, -0.05, 0.01, 0.99],
+    },
+  },
+};
+
+const cardVariants = {
+  hidden: { opacity: 0, y: 60, scale: 0.9 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: {
+      duration: 0.6,
+      ease: [0.6, -0.05, 0.01, 0.99],
+    },
+  },
+};
+
+function FeaturedProject({ project, index }: { project: typeof projects[0]; index: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"],
+  });
+  
+  const y = useTransform(scrollYProgress, [0, 1], [100, -100]);
+  const opacity = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0, 1, 1, 0]);
+  const scale = useTransform(scrollYProgress, [0, 0.3, 0.7, 1], [0.8, 1, 1, 0.8]);
+
+  const isEven = index % 2 === 0;
+
+  return (
+    <motion.div
+      ref={ref}
+      style={{ opacity, scale }}
+      className={`grid lg:grid-cols-12 gap-8 items-center ${
+        !isEven ? "lg:text-right" : ""
+      }`}
+    >
+      {/* Project Image/Preview */}
+      <motion.div
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-100px" }}
+        variants={isEven ? slideInFromLeft : slideInFromRight}
+        className={`lg:col-span-7 ${!isEven ? "lg:order-2" : ""}`}
+      >
+        <motion.div
+          whileHover={{ scale: 1.05, rotateY: 5 }}
+          transition={{ duration: 0.4 }}
+          className="glass-card rounded-xl overflow-hidden aspect-video flex items-center justify-center relative group perspective-1000"
+        >
+          <motion.div 
+            className="absolute inset-0 bg-primary/5 group-hover:bg-primary/20 transition-colors duration-500"
+            whileHover={{ scale: 1.1 }}
+          />
+          <motion.div 
+            className="text-8xl font-bold text-primary/20 group-hover:text-primary/40 transition-colors"
+            animate={{ 
+              rotateZ: [0, 5, -5, 0],
+            }}
+            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+          >
+            {String(index + 1).padStart(2, "0")}
+          </motion.div>
+          
+          {/* Floating particles on hover */}
+          <motion.div
+            className="absolute inset-0 pointer-events-none"
+            initial="hidden"
+            whileHover="visible"
+          >
+            {[...Array(5)].map((_, i) => (
+              <motion.div
+                key={i}
+                className="absolute w-2 h-2 bg-primary/30 rounded-full"
+                style={{
+                  left: `${20 + i * 15}%`,
+                  top: `${30 + (i % 3) * 20}%`,
+                }}
+                variants={{
+                  hidden: { opacity: 0, y: 0 },
+                  visible: { 
+                    opacity: [0, 1, 0],
+                    y: [-20, -40, -60],
+                    transition: {
+                      duration: 1.5,
+                      delay: i * 0.1,
+                      repeat: Infinity,
+                    }
+                  },
+                }}
+              />
+            ))}
+          </motion.div>
+        </motion.div>
+      </motion.div>
+
+      {/* Project Info */}
+      <motion.div
+        style={{ y }}
+        className={`lg:col-span-5 ${!isEven ? "lg:order-1" : ""}`}
+      >
+        <motion.p 
+          initial={{ opacity: 0, x: isEven ? -30 : 30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.2 }}
+          className="text-primary font-mono text-sm mb-2"
+        >
+          Featured Project
+        </motion.p>
+        <motion.h3 
+          initial={{ opacity: 0, x: isEven ? -30 : 30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.3 }}
+          className="text-2xl font-bold text-foreground mb-4"
+        >
+          {project.title}
+        </motion.h3>
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.4 }}
+          whileHover={{ scale: 1.02, boxShadow: "0 20px 40px rgba(0,0,0,0.3)" }}
+          className="glass-card rounded-xl p-6 mb-4"
+        >
+          <p className="text-muted-foreground leading-relaxed">
+            {project.description}
+          </p>
+        </motion.div>
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.5 }}
+          className={`flex flex-wrap gap-3 mb-4 ${!isEven ? "lg:justify-end" : ""}`}
+        >
+          {project.technologies.map((tech, techIndex) => (
+            <motion.span
+              key={tech}
+              initial={{ opacity: 0, scale: 0 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.5 + techIndex * 0.1 }}
+              whileHover={{ scale: 1.1, color: "var(--primary)" }}
+              className="text-muted-foreground font-mono text-sm cursor-default"
+            >
+              {tech}
+            </motion.span>
+          ))}
+        </motion.div>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.6 }}
+          className={`flex items-center gap-4 ${!isEven ? "lg:justify-end" : ""}`}
+        >
+          <motion.a
+            href={project.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            whileHover={{ scale: 1.2, y: -5, rotate: 360 }}
+            transition={{ duration: 0.3 }}
+            className="text-foreground hover:text-primary transition-colors"
+            aria-label={`View ${project.title} on GitHub`}
+          >
+            <Github size={20} />
+          </motion.a>
+          {project.live && (
+            <motion.a
+              href={project.live}
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ scale: 1.2, y: -5, rotate: -15 }}
+              transition={{ duration: 0.3 }}
+              className="text-foreground hover:text-primary transition-colors"
+              aria-label={`View ${project.title} live demo`}
+            >
+              <ExternalLink size={20} />
+            </motion.a>
+          )}
+        </motion.div>
+      </motion.div>
+    </motion.div>
+  );
+}
 
 export function Projects() {
   const featuredProjects = projects.filter((p) => p.featured);
   const otherProjects = projects.filter((p) => !p.featured);
+  const sectionRef = useRef<HTMLElement>(null);
+  
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start end", "end start"],
+  });
+  
+  const backgroundY = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
 
   return (
-    <section id="projects" className="py-24 relative">
-      <div className="absolute top-1/2 -left-48 w-96 h-96 bg-primary/10 rounded-full blur-3xl" />
+    <section id="projects" className="py-24 relative" ref={sectionRef}>
+      <motion.div 
+        style={{ y: backgroundY }}
+        className="absolute top-1/2 -left-48 w-96 h-96 bg-primary/10 rounded-full blur-3xl" 
+      />
 
       <div className="container mx-auto px-6">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.8, ease: [0.6, -0.05, 0.01, 0.99] }}
           className="mb-16"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-            <span className="text-primary font-mono text-xl">02.</span> Featured
-            Projects
-          </h2>
-          <div className="w-24 h-1 bg-primary rounded-full" />
+          <motion.h2 
+            className="text-3xl md:text-4xl font-bold text-foreground mb-4"
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <motion.span 
+              className="text-primary font-mono text-xl"
+              animate={{ opacity: [0.5, 1, 0.5] }}
+              transition={{ duration: 2, repeat: Infinity }}
+            >
+              02.
+            </motion.span>{" "}
+            Featured Projects
+          </motion.h2>
+          <motion.div 
+            className="w-24 h-1 bg-primary rounded-full"
+            initial={{ width: 0 }}
+            whileInView={{ width: 96 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+          />
         </motion.div>
 
         {/* Featured Projects */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          className="space-y-24 mb-24"
-        >
+        <div className="space-y-32 mb-24">
           {featuredProjects.map((project, index) => (
-            <motion.div
-              key={project.title}
-              variants={itemVariants}
-              className={`grid lg:grid-cols-12 gap-8 items-center ${
-                index % 2 === 1 ? "lg:text-right" : ""
-              }`}
-            >
-              {/* Project Image/Preview */}
-              <div
-                className={`lg:col-span-7 ${
-                  index % 2 === 1 ? "lg:order-2" : ""
-                }`}
-              >
-                <motion.div
-                  whileHover={{ scale: 1.02 }}
-                  className="glass-card rounded-xl overflow-hidden aspect-video flex items-center justify-center relative group"
-                >
-                  <div className="absolute inset-0 bg-primary/5 group-hover:bg-primary/10 transition-colors duration-300" />
-                  <div className="text-6xl font-bold text-primary/20">
-                    {String(index + 1).padStart(2, "0")}
-                  </div>
-                </motion.div>
-              </div>
-
-              {/* Project Info */}
-              <div
-                className={`lg:col-span-5 ${
-                  index % 2 === 1 ? "lg:order-1" : ""
-                }`}
-              >
-                <p className="text-primary font-mono text-sm mb-2">
-                  Featured Project
-                </p>
-                <h3 className="text-2xl font-bold text-foreground mb-4">
-                  {project.title}
-                </h3>
-                <div className="glass-card rounded-xl p-6 mb-4">
-                  <p className="text-muted-foreground leading-relaxed">
-                    {project.description}
-                  </p>
-                </div>
-                <div
-                  className={`flex flex-wrap gap-3 mb-4 ${
-                    index % 2 === 1 ? "lg:justify-end" : ""
-                  }`}
-                >
-                  {project.technologies.map((tech) => (
-                    <span
-                      key={tech}
-                      className="text-muted-foreground font-mono text-sm"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-                <div
-                  className={`flex items-center gap-4 ${
-                    index % 2 === 1 ? "lg:justify-end" : ""
-                  }`}
-                >
-                  <motion.a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    whileHover={{ scale: 1.1, y: -2 }}
-                    className="text-foreground hover:text-primary transition-colors"
-                    aria-label={`View ${project.title} on GitHub`}
-                  >
-                    <Github size={20} />
-                  </motion.a>
-                  {project.live && (
-                    <motion.a
-                      href={project.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      whileHover={{ scale: 1.1, y: -2 }}
-                      className="text-foreground hover:text-primary transition-colors"
-                      aria-label={`View ${project.title} live demo`}
-                    >
-                      <ExternalLink size={20} />
-                    </motion.a>
-                  )}
-                </div>
-              </div>
-            </motion.div>
+            <FeaturedProject key={project.title} project={project} index={index} />
           ))}
-        </motion.div>
+        </div>
 
         {/* Other Projects */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <h3 className="text-2xl font-bold text-foreground">
+          <motion.h3 
+            className="text-2xl font-bold text-foreground"
+            whileHover={{ scale: 1.05 }}
+          >
             Other Noteworthy Projects
-          </h3>
+          </motion.h3>
         </motion.div>
 
         <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: "-50px" }}
           className="grid md:grid-cols-2 lg:grid-cols-3 gap-6"
         >
-          {otherProjects.map((project) => (
+          {otherProjects.map((project, index) => (
             <motion.div
               key={project.title}
-              variants={itemVariants}
-              whileHover={{ y: -8 }}
-              className="glass-card rounded-xl p-6 flex flex-col h-full"
+              variants={cardVariants}
+              whileHover={{ 
+                y: -15, 
+                scale: 1.03,
+                rotateX: 5,
+                rotateY: index % 2 === 0 ? 5 : -5,
+              }}
+              transition={{ duration: 0.3 }}
+              className="glass-card rounded-xl p-6 flex flex-col h-full perspective-1000"
             >
-              <div className="flex items-center justify-between mb-6">
-                <Folder className="text-primary" size={40} />
+              <motion.div 
+                className="flex items-center justify-between mb-6"
+                initial={{ opacity: 0, y: -20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.2 + index * 0.1 }}
+              >
+                <motion.div
+                  whileHover={{ rotate: 15, scale: 1.1 }}
+                  transition={{ duration: 0.3 }}
+                >
+                  <Folder className="text-primary" size={40} />
+                </motion.div>
                 <div className="flex items-center gap-4">
                   <motion.a
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    whileHover={{ scale: 1.1 }}
+                    whileHover={{ scale: 1.3, rotate: 360 }}
+                    transition={{ duration: 0.4 }}
                     className="text-muted-foreground hover:text-primary transition-colors"
                     aria-label={`View ${project.title} on GitHub`}
                   >
@@ -225,7 +386,8 @@ export function Projects() {
                       href={project.live}
                       target="_blank"
                       rel="noopener noreferrer"
-                      whileHover={{ scale: 1.1 }}
+                      whileHover={{ scale: 1.3, rotate: -15 }}
+                      transition={{ duration: 0.4 }}
                       className="text-muted-foreground hover:text-primary transition-colors"
                       aria-label={`View ${project.title} live demo`}
                     >
@@ -233,21 +395,30 @@ export function Projects() {
                     </motion.a>
                   )}
                 </div>
-              </div>
-              <h4 className="text-xl font-bold text-foreground mb-3">
+              </motion.div>
+              <motion.h4 
+                className="text-xl font-bold text-foreground mb-3"
+                whileHover={{ x: 10 }}
+                transition={{ duration: 0.2 }}
+              >
                 {project.title}
-              </h4>
+              </motion.h4>
               <p className="text-muted-foreground text-sm leading-relaxed flex-grow mb-4">
                 {project.description}
               </p>
               <div className="flex flex-wrap gap-2">
-                {project.technologies.map((tech) => (
-                  <span
+                {project.technologies.map((tech, techIndex) => (
+                  <motion.span
                     key={tech}
-                    className="text-muted-foreground font-mono text-xs"
+                    initial={{ opacity: 0, scale: 0 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.4 + techIndex * 0.05 }}
+                    whileHover={{ scale: 1.15, color: "var(--primary)" }}
+                    className="text-muted-foreground font-mono text-xs cursor-default"
                   >
                     {tech}
-                  </span>
+                  </motion.span>
                 ))}
               </div>
             </motion.div>
