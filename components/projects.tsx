@@ -3,6 +3,7 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ExternalLink, Github, Folder } from "lucide-react";
 import { useRef } from "react";
+import Image from "next/image";
 
 const projects = [
   {
@@ -11,6 +12,7 @@ const projects = [
       "Developed a hardware-based MIDI controller to interface musical instruments with digital systems. Generated accurate MIDI signals ensuring real-time communication between hardware and software using embedded system concepts.",
     technologies: ["Arduino", "C", "MIDI Protocol", "Serial Communication"],
     github: "https://github.com/KADIMRAVICHANDRA",
+    image: "/images/midi-controller.jpg",
     featured: true,
   },
   {
@@ -20,6 +22,7 @@ const projects = [
     technologies: ["Flask", "IBM Cloud", "IBM Granite", "REST APIs", "Gradio"],
     github: "https://github.com/KADIMRAVICHANDRA",
     live: "https://example.com",
+    image: "/images/edu-tutor-ai.jpg",
     featured: true,
   },
   {
@@ -28,6 +31,7 @@ const projects = [
       "Collection of microcontroller programming projects including sensor interfacing, circuit design, and real-time signal processing applications developed during APSSDC internship.",
     technologies: ["Arduino", "Sensors", "Keil uVision", "Proteus"],
     github: "https://github.com/KADIMRAVICHANDRA",
+    image: "/images/embedded-systems.jpg",
     featured: false,
   },
   {
@@ -36,6 +40,7 @@ const projects = [
       "Various circuit designs and simulations created using AutoCAD and Tinkercad for academic and personal projects.",
     technologies: ["AutoCAD", "Tinkercad", "Proteus"],
     github: "https://github.com/KADIMRAVICHANDRA",
+    image: "/images/circuit-design.jpg",
     featured: false,
   },
 ];
@@ -123,49 +128,16 @@ function FeaturedProject({ project, index }: { project: typeof projects[0]; inde
           transition={{ duration: 0.4 }}
           className="glass-card rounded-xl overflow-hidden aspect-video flex items-center justify-center relative group perspective-1000"
         >
-          <motion.div 
-            className="absolute inset-0 bg-primary/5 group-hover:bg-primary/20 transition-colors duration-500"
-            whileHover={{ scale: 1.1 }}
+          <Image
+            src={project.image}
+            alt={project.title}
+            fill
+            className="object-cover group-hover:scale-110 transition-transform duration-500"
+            priority={index === 0}
           />
           <motion.div 
-            className="text-8xl font-bold text-primary/20 group-hover:text-primary/40 transition-colors"
-            animate={{ 
-              rotateZ: [0, 5, -5, 0],
-            }}
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-          >
-            {String(index + 1).padStart(2, "0")}
-          </motion.div>
-          
-          {/* Floating particles on hover */}
-          <motion.div
-            className="absolute inset-0 pointer-events-none"
-            initial="hidden"
-            whileHover="visible"
-          >
-            {[...Array(5)].map((_, i) => (
-              <motion.div
-                key={i}
-                className="absolute w-2 h-2 bg-primary/30 rounded-full"
-                style={{
-                  left: `${20 + i * 15}%`,
-                  top: `${30 + (i % 3) * 20}%`,
-                }}
-                variants={{
-                  hidden: { opacity: 0, y: 0 },
-                  visible: { 
-                    opacity: [0, 1, 0],
-                    y: [-20, -40, -60],
-                    transition: {
-                      duration: 1.5,
-                      delay: i * 0.1,
-                      repeat: Infinity,
-                    }
-                  },
-                }}
-              />
-            ))}
-          </motion.div>
+            className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+          />
         </motion.div>
       </motion.div>
 
@@ -354,10 +326,30 @@ export function Projects() {
                 rotateY: index % 2 === 0 ? 5 : -5,
               }}
               transition={{ duration: 0.3 }}
-              className="glass-card rounded-xl p-6 flex flex-col h-full perspective-1000"
+              className="glass-card rounded-xl overflow-hidden flex flex-col h-full perspective-1000"
             >
+              {/* Project Image */}
+              <motion.div
+                className="relative w-full h-48 overflow-hidden bg-gradient-to-br from-primary/20 to-accent/10"
+                whileHover={{ scale: 1.1 }}
+                transition={{ duration: 0.5 }}
+              >
+                <Image
+                  src={project.image}
+                  alt={project.title}
+                  fill
+                  className="object-cover"
+                  loading="lazy"
+                />
+                <motion.div 
+                  className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"
+                />
+              </motion.div>
+
+              {/* Project Content */}
+              <div className="p-6 flex flex-col h-full">
               <motion.div 
-                className="flex items-center justify-between mb-6"
+                className="flex items-center justify-between mb-4"
                 initial={{ opacity: 0, y: -20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -420,6 +412,7 @@ export function Projects() {
                     {tech}
                   </motion.span>
                 ))}
+              </div>
               </div>
             </motion.div>
           ))}
