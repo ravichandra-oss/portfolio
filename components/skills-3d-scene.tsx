@@ -12,12 +12,12 @@ import {
 import * as THREE from "three";
 
 const techStack = [
-  { name: "Arduino", position: [0, 0, 0] as [number, number, number] },
-  { name: "C", position: [2, 1, -1] as [number, number, number] },
-  { name: "IBM Cloud", position: [-2, 1, -1] as [number, number, number] },
-  { name: "Flask", position: [1.5, -1, 0.5] as [number, number, number] },
-  { name: "Embedded", position: [-1.5, -1, 0.5] as [number, number, number] },
-  { name: "AI/ML", position: [0, 2, -0.5] as [number, number, number] },
+  { name: "PCB Design", position: [0, 0, 0] as [number, number, number] },
+  { name: "KiCad", position: [2, 1, -1] as [number, number, number] },
+  { name: "EasyEDA", position: [-2, 1, -1] as [number, number, number] },
+  { name: "ESP32", position: [1.5, -1, 0.5] as [number, number, number] },
+  { name: "Li-Fi", position: [-1.5, -1, 0.5] as [number, number, number] },
+  { name: "Gerber", position: [0, 2, -0.5] as [number, number, number] },
 ];
 
 function TechOrb({

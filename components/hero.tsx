@@ -127,18 +127,21 @@ export function Hero() {
               <motion.h1
                 className="text-4xl md:text-6xl lg:text-7xl font-bold text-foreground leading-tight"
               >
-                <span className="inline-flex flex-wrap">
-                  {name.split("").map((char, i) => (
-                    <motion.span
-                      key={i}
-                      custom={i}
-                      variants={letterVariants}
-                      initial="hidden"
-                      animate="visible"
-                      className={char === " " ? "mr-4" : ""}
-                    >
-                      {char}
-                    </motion.span>
+                <span className="flex flex-wrap gap-x-3">
+                  {name.split(" ").map((word, wordIndex) => (
+                    <span key={word} className="inline-flex whitespace-nowrap">
+                      {word.split("").map((char, charIndex) => (
+                        <motion.span
+                          key={`${wordIndex}-${charIndex}`}
+                          custom={wordIndex * 10 + charIndex}
+                          variants={letterVariants}
+                          initial="hidden"
+                          animate="visible"
+                        >
+                          {char}
+                        </motion.span>
+                      ))}
+                    </span>
                   ))}
                 </span>
                 <motion.span 
@@ -147,7 +150,7 @@ export function Hero() {
                   transition={{ delay: 1, duration: 0.8 }}
                   className="block text-muted-foreground text-3xl md:text-5xl lg:text-6xl mt-2"
                 >
-                  I build embedded systems & AI solutions.
+                  Aspiring PCB Design & Electronics Engineer.
                 </motion.span>
               </motion.h1>
             </div>
@@ -156,10 +159,7 @@ export function Hero() {
               variants={fadeInUp}
               className="text-muted-foreground text-lg max-w-lg leading-relaxed"
             >
-              Electronics and Communication Engineering student with hands-on experience 
-              in embedded systems, microcontroller programming, and cloud-based AI applications. 
-              Passionate about building scalable, high-quality solutions at the intersection 
-              of hardware and software.
+              ECE undergraduate focused on PCB design and electronics, with practical experience in schematic capture, board layout, component interfacing, soldering, prototyping, testing, and debugging. Building hardware projects including PCB designs and a Li‑Fi communication prototype.
             </motion.p>
 
             <motion.div
@@ -285,7 +285,7 @@ export function Hero() {
                   >
                     {"  "}
                     <span className="text-muted-foreground">title:</span>{" "}
-                    <span className="text-green-400">{'"ECE Student & Developer"'}</span>,
+                    <span className="text-green-400">{'"PCB Design & Electronics Engineer"'}</span>,
                   </motion.span>
                   {"\n"}
                   <motion.span
@@ -303,8 +303,8 @@ export function Hero() {
                     transition={{ delay: 1.4 }}
                   >
                     {"    "}
-                    <span className="text-green-400">{'"C"'}</span>,{" "}
-                    <span className="text-green-400">{'"Arduino"'}</span>,
+                    <span className="text-green-400">{'"KiCad"'}</span>,{" "}
+                    <span className="text-green-400">{'"EasyEDA"'}</span>,
                   </motion.span>
                   {"\n"}
                   <motion.span
@@ -313,8 +313,8 @@ export function Hero() {
                     transition={{ delay: 1.5 }}
                   >
                     {"    "}
-                    <span className="text-green-400">{'"IBM Cloud"'}</span>,{" "}
-                    <span className="text-green-400">{'"Flask"'}</span>,
+                    <span className="text-green-400">{'"PCB Layout"'}</span>,{" "}
+                    <span className="text-green-400">{'"Li-Fi"'}</span>,
                   </motion.span>
                   {"\n"}
                   <motion.span
@@ -332,7 +332,7 @@ export function Hero() {
                   >
                     {"  "}
                     <span className="text-muted-foreground">passion:</span>{" "}
-                    <span className="text-green-400">{'"Embedded Systems & AI"'}</span>,
+                    <span className="text-green-400">{'"PCB Design & Electronics"'}</span>,
                   </motion.span>
                   {"\n"}
                   <motion.span

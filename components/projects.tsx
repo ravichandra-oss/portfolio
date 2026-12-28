@@ -7,40 +7,48 @@ import Image from "next/image";
 
 const projects = [
   {
-    title: "MIDI Controller",
+    title: "Relay Module PCB Design",
     description:
-      "Developed a hardware-based MIDI controller to interface musical instruments with digital systems. Generated accurate MIDI signals ensuring real-time communication between hardware and software using embedded system concepts.",
-    technologies: ["Arduino", "C", "MIDI Protocol", "Serial Communication"],
+      "Created the circuit schematic and PCB layout, including component selection, footprint assignment, placement, and routing. The design focuses on a clean, practical relay-control board.",
+    technologies: ["KiCad", "EasyEDA", "Schematic Capture", "PCB Layout", "Routing"],
+    github: "https://github.com/KADIMRAVICHANDRA",
+    image: "/images/relay-pcb.png",
+    featured: true,
+  },
+  {
+    title: "ESP32 IoT Sensor & Alarm PCB",
+    description:
+      "Designed a basic schematic and PCB layout integrating an ESP32, sensor interfaces, and alarm-circuit components for an IoT application.",
+    technologies: ["ESP32", "KiCad", "EasyEDA", "Sensors", "PCB Layout"],
+    github: "https://github.com/KADIMRAVICHANDRA",
+    image: "/images/esp32-iot-pcb.png",
+    featured: true,
+  },
+  {
+    title: "Li-Fi Communication System",
+    description:
+      "Developed an Arduino-based optical communication prototype using LED transmission, LDR reception, keypad input, and LCD output; exploring laser-based communication for a target distance of 3–5 meters.",
+    technologies: ["Arduino", "LED Transmitter", "LDR Receiver", "Keypad", "LCD"],
+    github: "https://github.com/KADIMRAVICHANDRA",
+    image: "/images/lifi-system.png",
+    featured: true,
+  },
+  {
+    title: "Arduino-Based MIDI Controller",
+    description:
+      "Developed an Arduino MIDI controller using potentiometers, push buttons, and an LCD interface for real-time musical parameter control. Work included microcontroller programming, hardware interfacing, serial communication, and debugging.",
+    technologies: ["Arduino", "MIDI", "Potentiometers", "Push Buttons", "LCD", "Serial Communication"],
     github: "https://github.com/KADIMRAVICHANDRA",
     image: "/images/midi-controller.jpg",
-    featured: true,
+    featured: false,
   },
   {
     title: "Edu-Tutor AI",
     description:
-      "Designed an AI-powered tutoring application using Generative AI on IBM Cloud. Implemented automated question answering, topic explanations, and learning assistance features with scalable API integration.",
-    technologies: ["Flask", "IBM Cloud", "IBM Granite", "REST APIs", "Gradio"],
+      "Developed an AI tutoring application using IBM Granite models on IBM Cloud, with Flask and REST API integration for learning assistance.",
+    technologies: ["IBM Granite", "IBM Cloud", "Flask", "REST APIs"],
     github: "https://github.com/KADIMRAVICHANDRA",
-    live: "https://example.com",
     image: "/images/edu-tutor-ai.jpg",
-    featured: true,
-  },
-  {
-    title: "Embedded Systems Projects",
-    description:
-      "Collection of microcontroller programming projects including sensor interfacing, circuit design, and real-time signal processing applications developed during APSSDC internship.",
-    technologies: ["Arduino", "Sensors", "Keil uVision", "Proteus"],
-    github: "https://github.com/KADIMRAVICHANDRA",
-    image: "/images/embedded-systems.jpg",
-    featured: false,
-  },
-  {
-    title: "Circuit Design Portfolio",
-    description:
-      "Various circuit designs and simulations created using AutoCAD and Tinkercad for academic and personal projects.",
-    technologies: ["AutoCAD", "Tinkercad", "Proteus"],
-    github: "https://github.com/KADIMRAVICHANDRA",
-    image: "/images/circuit-design.jpg",
     featured: false,
   },
 ];
@@ -174,7 +182,7 @@ function FeaturedProject({ project, index }: { project: typeof projects[0]; inde
           transition={{ delay: 0.2 }}
           className="text-primary font-mono text-sm font-semibold mb-2 uppercase tracking-wider"
         >
-          ⭐ Featured Project
+          Featured Project
         </motion.p>
         <motion.h3 
           initial={{ opacity: 0, x: isEven ? -30 : 30, y: 20 }}
@@ -307,7 +315,7 @@ export function Projects() {
             >
               02.
             </motion.span>{" "}
-            Featured Projects
+            PCB Design, Li-Fi & AI Projects
           </motion.h2>
           <motion.div 
             className="w-24 h-1 bg-primary rounded-full"
@@ -336,7 +344,7 @@ export function Projects() {
             className="text-2xl font-bold text-foreground"
             whileHover={{ scale: 1.05 }}
           >
-            Other Noteworthy Projects
+            AI & Additional Project Work
           </motion.h3>
         </motion.div>
 

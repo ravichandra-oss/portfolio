@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Send, Mail, MapPin, Loader2, CheckCircle } from "lucide-react";
+import { Send, Mail, MapPin, Phone, Loader2, CheckCircle } from "lucide-react";
 
 const FloatingShapes = dynamic(
   () => import("./floating-shapes").then((mod) => mod.FloatingShapes),
@@ -139,9 +139,7 @@ export function Contact() {
             viewport={{ once: true }}
             transition={{ delay: 0.4 }}
           >
-            I&apos;m an ECE undergraduate open to internships and opportunities in 
-            embedded systems, AI, and cloud development. Whether you have a project idea, 
-            collaboration opportunity, or just want to connect, feel free to reach out!
+            I&apos;m an ECE undergraduate focused on PCB design and electronics, and I&apos;m open to relevant internships and opportunities. For PCB, hardware, Li-Fi, or AI project conversations, feel free to get in touch.
           </motion.p>
         </motion.div>
 
@@ -224,6 +222,25 @@ export function Contact() {
                     <p className="text-foreground">India</p>
                   </div>
                 </motion.div>
+                <motion.div 
+                  className="flex items-center gap-4"
+                  initial={{ opacity: 0, x: -50 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.5 }}
+                  whileHover={{ x: 10 }}
+                >
+                  <motion.div 
+                    className="w-12 h-12 rounded-lg bg-primary/20 flex items-center justify-center"
+                    whileHover={{ scale: 1.1, rotate: 10 }}
+                  >
+                    <Phone className="text-primary" size={20} />
+                  </motion.div>
+                  <div>
+                    <p className="text-muted-foreground text-sm">Phone</p>
+                    <a className="text-foreground hover:text-primary transition-colors" href="tel:+919063664847">+91 90636 64847</a>
+                  </div>
+                </motion.div>
               </div>
             </motion.div>
 
@@ -245,10 +262,7 @@ export function Contact() {
                 Let&apos;s work together
               </motion.h3>
               <p className="text-muted-foreground leading-relaxed">
-                I&apos;m always eager to learn and contribute to exciting projects 
-                in embedded systems, AI applications, and cloud development. 
-                If you have an opportunity or project that aligns with my skills, 
-                I&apos;d love to connect and explore how I can contribute.
+                I&apos;m interested in PCB design and electronics opportunities, especially schematic capture, board layout, prototyping, and hardware testing. I also enjoy embedded communication projects like Li-Fi.
               </p>
             </motion.div>
           </motion.div>

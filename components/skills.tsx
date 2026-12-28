@@ -11,54 +11,23 @@ const Skills3DScene = dynamic(
 
 const skillCategories = [
   {
-    title: "Programming & Hardware",
-    skills: [
-      { name: "C Programming", level: 85 },
-      { name: "Arduino", level: 90 },
-      { name: "HTML", level: 75 },
-      { name: "Embedded Systems", level: 85 },
-      { name: "MIDI Interface", level: 80 },
-    ],
+    title: "PCB Design & Manufacturing",
+    skills: ["KiCad", "EasyEDA", "Schematic Capture", "PCB Layout", "Component Footprints", "Placement", "Routing", "Gerber File Workflow", "PCB Layers", "SMD & Through-Hole Components"],
   },
   {
-    title: "Web & Cloud",
-    skills: [
-      { name: "IBM Cloud", level: 80 },
-      { name: "Flask", level: 75 },
-      { name: "REST APIs", level: 80 },
-      { name: "Gradio Interface", level: 70 },
-      { name: "AI Integration", level: 75 },
-    ],
+    title: "Electronics & Hardware",
+    skills: ["Analog & Digital Electronics", "Circuit Design", "Sensors & Relays", "Power Supplies", "Soldering & Desoldering", "Circuit Assembly", "Prototyping", "Testing & Debugging"],
   },
   {
-    title: "Tools & Software",
-    skills: [
-      { name: "Git", level: 80 },
-      { name: "AutoCAD", level: 75 },
-      { name: "Proteus", level: 80 },
-      { name: "Keil uVision", level: 75 },
-      { name: "Tinkercad", level: 85 },
-    ],
+    title: "Embedded Systems & Tools",
+    skills: ["ESP32", "Arduino", "Microcontrollers", "GPIO", "Sensor Interfacing", "UART", "Proteus", "Tinkercad", "Wokwi", "AutoCAD", "ThinkerRed AI", "Git & GitHub", "Basic C", "HTML"],
   },
 ];
 
 const technologies = [
-  "C",
-  "HTML",
-  "Arduino",
-  "Sensors",
-  "MIDI",
-  "IBM Cloud",
-  "Flask",
-  "REST APIs",
-  "Gradio",
-  "AutoCAD",
-  "Proteus",
-  "Keil uVision",
-  "Tinkercad",
-  "Git",
-  "IBM Granite",
-  "Serial Communication",
+  "KiCad", "EasyEDA", "Schematic Capture", "PCB Layout", "Gerber Workflow",
+  "ESP32", "Arduino", "Sensors", "Relays", "Soldering", "Proteus",
+  "Tinkercad", "Wokwi", "AutoCAD", "Li-Fi", "Git", "C", "HTML",
 ];
 
 const containerVariants = {
@@ -99,57 +68,18 @@ const tagVariants = {
   },
 };
 
-function SkillBar({ name, level, delay }: { name: string; level: number; delay: number }) {
+function SkillTag({ name, index }: { name: string; index: number }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, x: -50 }}
-      whileInView={{ opacity: 1, x: 0 }}
+    <motion.span
+      initial={{ opacity: 0, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ delay, duration: 0.5 }}
+      transition={{ delay: index * 0.04, duration: 0.35 }}
+      whileHover={{ y: -2, scale: 1.03 }}
+      className="inline-flex rounded-md border border-primary/15 bg-primary/5 px-2.5 py-1.5 text-sm leading-relaxed text-muted-foreground"
     >
-      <div className="flex justify-between mb-2">
-        <motion.span 
-          className="text-muted-foreground text-sm"
-          whileHover={{ color: "var(--primary)", x: 5 }}
-        >
-          {name}
-        </motion.span>
-        <motion.span 
-          className="text-primary font-mono text-sm"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: delay + 0.5 }}
-        >
-          {level}%
-        </motion.span>
-      </div>
-      <div className="h-2 bg-secondary rounded-full overflow-hidden relative">
-        <motion.div
-          initial={{ width: 0, opacity: 0 }}
-          whileInView={{ width: `${level}%`, opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ 
-            duration: 1.2, 
-            ease: [0.6, -0.05, 0.01, 0.99], 
-            delay: delay + 0.2 
-          }}
-          className="h-full bg-primary rounded-full relative"
-        >
-          {/* Shimmer effect */}
-          <motion.div
-            className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent"
-            animate={{ x: ["-100%", "200%"] }}
-            transition={{ 
-              duration: 2, 
-              repeat: Infinity, 
-              repeatDelay: 3,
-              delay: delay + 1.5 
-            }}
-          />
-        </motion.div>
-      </div>
-    </motion.div>
+      {name}
+    </motion.span>
   );
 }
 
@@ -246,14 +176,9 @@ export function Skills() {
               >
                 {category.title}
               </motion.h3>
-              <div className="space-y-5">
+              <div className="flex flex-wrap gap-2">
                 {category.skills.map((skill, skillIndex) => (
-                  <SkillBar 
-                    key={skill.name} 
-                    name={skill.name} 
-                    level={skill.level} 
-                    delay={categoryIndex * 0.2 + skillIndex * 0.1}
-                  />
+                  <SkillTag key={skill} name={skill} index={categoryIndex * 2 + skillIndex} />
                 ))}
               </div>
             </motion.div>
