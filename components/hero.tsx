@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { motion } from "framer-motion";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { ArrowDown, Github, Linkedin } from "lucide-react";
 
 const Hero3DScene = dynamic(
@@ -71,12 +71,23 @@ const staggerContainer = {
 
 export function Hero() {
   const name = "Kadim Ravi Chandra";
+  const { scrollYProgress } = useScroll();
+  const scrollProgress = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001,
+  });
   
   return (
     <section
       id="about"
       className="min-h-screen flex items-center justify-center relative overflow-hidden pt-20"
     >
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX: scrollProgress }}
+        className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-primary"
+      />
       {/* 3D Background Scene */}
       <Hero3DScene />
       
@@ -248,7 +259,7 @@ export function Hero() {
                   transition={{ delay: 1.5 }}
                   className="ml-4 text-muted-foreground text-sm font-mono"
                 >
-                  developer.tsx
+                  RAVI CHANDRA / ENGINEERING
                 </motion.span>
               </div>
               <motion.pre 
