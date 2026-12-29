@@ -7,10 +7,10 @@ import Image from "next/image";
 
 const projects = [
   {
-    title: "Relay Module PCB Design",
+    title: "2-Channel SPDT Relay Driver",
     description:
-      "Created the circuit schematic and PCB layout, including component selection, footprint assignment, placement, and routing. The design focuses on a clean, practical relay-control board.",
-    technologies: ["KiCad", "EasyEDA", "Schematic Capture", "PCB Layout", "Routing"],
+      "A 2-channel SPDT relay driver built around the ULN2003A driver IC.",
+    technologies: ["ULN2003A", "SPDT Relays", "2-Channel Driver", "PCB Design"],
     github: "https://github.com/KADIMRAVICHANDRA",
     image: "/images/relay-pcb.png",
     featured: true,
@@ -25,9 +25,9 @@ const projects = [
     featured: true,
   },
   {
-    title: "Li-Fi Communication System",
+    title: "Li-Fi Communication Prototype",
     description:
-      "Developed an Arduino-based optical communication prototype using LED transmission, LDR reception, keypad input, and LCD output; exploring laser-based communication for a target distance of 3–5 meters.",
+      "An in-progress Arduino-based Li-Fi prototype exploring optical data transmission and reception. This is an unfinished prototype, not a completed communication system.",
     technologies: ["Arduino", "LED Transmitter", "LDR Receiver", "Keypad", "LCD"],
     github: "https://github.com/KADIMRAVICHANDRA",
     image: "/images/lifi-system.png",

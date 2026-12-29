@@ -150,7 +150,7 @@ export function Hero() {
                   transition={{ delay: 1, duration: 0.8 }}
                   className="block text-muted-foreground text-3xl md:text-5xl lg:text-6xl mt-2"
                 >
-                  Aspiring PCB Design & Electronics Engineer.
+                  PCB Designer & Electronics Engineer.
                 </motion.span>
               </motion.h1>
             </div>
